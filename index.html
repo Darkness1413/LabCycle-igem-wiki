@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LabCycle is a proposed iGEM project that upcycles laboratory polystyrene waste into biodegradable polyhydroxyalkanoate (PHA) through two separate biological lines.">
+  <meta name="color-scheme" content="light">
+  <title>LabCycle | iGEM Wiki — Lab Plastic Recycling</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript>
+    <style>
+      .nav-toggle { display: none !important; }
+      .primary-nav { display: block !important; position: static !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+      .primary-nav__list { flex-direction: row !important; flex-wrap: wrap !important; }
+      @media (max-width: 900px) {
+        .site-header__inner { flex-wrap: wrap; gap: 0.25rem 1rem; padding-block: 0.55rem; }
+        .primary-nav { width: 100%; }
+      }
+    </style>
+  </noscript>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="LabCycle home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 11a8 8 0 0 0-14.6-3.6"/>
+            <path d="M4 4v4.5h4.5"/>
+            <path d="M4 13a8 8 0 0 0 14.6 3.6"/>
+            <path d="M20 20v-4.5h-4.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">LabCycle</span>
+          <span class="brand__sub">iGEM Wiki</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li><a href="#project">Project</a></li>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#ihp">Human Practices</a></li>
+          <li><a href="#revision">Revision</a></li>
+          <li><a href="#next-steps">Outlook</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> iGEM Wiki · Laboratory Plastic Recycling</p>
+          <h1 id="hero-title">From lab plastic waste to a <span class="highlight">biodegradable resource.</span></h1>
+          <p class="hero__lead">LabCycle is a proposed biological upcycling strategy that turns discarded polystyrene labware into polyhydroxyalkanoate (PHA), a biodegradable polyester, using two separate lines that treat PS-derived products.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#design">
+              Explore the design
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11"/><path d="M11 5l5 5-5 5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#project">Read the project brief</a>
+          </div>
+
+          <!-- 替换占位符：[Team Name] 和 [Group] -->
+          <dl class="hero__meta">
+            <div>
+              <dt>Working title</dt>
+              <dd>LabCycle</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd><span class="placeholder">[Team Name]</span></dd>
+            </div>
+            <div>
+              <dt>Group</dt>
+              <dd><span class="placeholder">[Group]</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero__panel" aria-label="Proposed two-line design at a glance">
+          <div class="flow-card">
+            <p class="flow-card__label">Proposed two-line design · waste to polymer</p>
+            <ol class="flow">
+              <li class="flow__step">
+                <span class="flow__num" aria-hidden="true">1</span>
+                <span class="flow__text"><strong>PS labware</strong><small>Discarded polystyrene</small></span>
+              </li>
+            </ol>
+            <div class="flow-branches">
+              <div class="flow__branch">
+                <span class="flow__tag">Styrene line</span>
+                <span class="flow__text"><strong>PS → styrene</strong><small>A PS-derived product, released by the PS degradation module (Figure 1)</small></span>
+              </div>
+              <div class="flow__branch flow__branch--amber">
+                <span class="flow__tag flow__tag--amber">Benzoate line</span>
+                <span class="flow__text"><strong>Benzoate → PHA</strong><small>Starts at benzoate, a PS-derived product: benzoate and β-ketoadipate pathways → acetyl-CoA + succinyl-CoA → PhaC (Figures 2–3)</small></span>
+              </div>
+            </div>
+            <p class="flow-card__note">Conceptual design. The styrene line (PS → styrene) and the benzoate line (starting at benzoate) are two separate, parallel routes that treat PS-derived products — not one sequential styrene → benzoate chain. The complete two-line system has not yet been validated experimentally.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 01 PROJECT DESCRIPTION ================= -->
+    <section class="section" id="project" aria-labelledby="project-heading">
+      <div class="container section__layout">
+        <div class="section__aside">
+          <p class="section__kicker"><span class="section__num">01</span> Project</p>
+          <h2 class="section__title" id="project-heading">Project Description</h2>
+          <p class="section__subtitle">Why lab plastic waste, and why this route?</p>
+        </div>
+
+        <div class="section__body">
+          <p class="lead">Single-use plastic is built into the daily rhythm of the laboratory. Culture plates, tubes and packaging are designed for sterility and convenience, yet many of these items are difficult to recycle because they are mixed, contaminated or never collected as a separate stream (<a class="cite" href="#ref-schell">Schell et al., 2026</a>). Biological breakdown of synthetic plastics is an active research area, but efficient enzymatic depolymerisation remains difficult (<a class="cite" href="#ref-gates">Gates &amp; Crook, 2024</a>). Polystyrene (PS) labware is a visible example: it is widely used and bulky, but it is rarely returned to a circular material flow.</p>
+
+          <p><strong>Our idea.</strong> LabCycle proposes to intercept polystyrene labware before it becomes waste and convert it into a biodegradable polymer, polyhydroxyalkanoate (PHA). The design uses two separate lines that treat PS-derived products. The <strong>styrene line</strong> uses an enzymatic PS degradation module to convert polystyrene to styrene, a PS-derived product. The <strong>benzoate line</strong> starts at benzoate, another PS-derived product, and uses an engineered <em>Pseudomonas putida</em> chassis to channel it through the benzoate and β-ketoadipate pathways to acetyl-CoA and succinyl-CoA, which feed PHA synthesis via PhaC. The two lines are parallel routes rather than one linear chain, and the phenylacetate route is not used in this design.</p>
+
+          <div class="callout callout--warn" role="note">
+            <span class="callout__icon" aria-hidden="true">!</span>
+            <div>
+              <p class="callout__title">Design hypothesis, not a result</p>
+              <p>Several steps have literature or Registry precedent, but reported systems depend on specific conditions (for example, a laccase mediator or pre-oxidised PS), and the complete two-line system has not been tested by our team. All experimental activities on this page are marked <strong>planned</strong> until data are available.</p>
+            </div>
+          </div>
+
+          <h3>Three design choices</h3>
+          <div class="card-grid">
+            <article class="info-card info-card--mint">
+              <p class="info-card__tag">Feedstock</p>
+              <h3>A plastic already on the bench</h3>
+              <p>Polystyrene culture plates and packaging are familiar, bulky and usually discarded after one use. A dedicated collection stream is a practical first step toward recycling (<a class="cite" href="#ref-schell">Schell et al., 2026</a>).</p>
+            </article>
+            <article class="info-card info-card--teal">
+              <p class="info-card__tag">Chassis</p>
+              <h3>A bacterium built for aromatics</h3>
+              <p><em>P. putida</em> is a robust soil bacterium with a broad aromatic catabolic repertoire. Its benzoate pathway yields central metabolites for the benzoate line. <em>P. putida</em> CA-3 can accumulate PHA from styrene via a phenylacetate route (<a class="cite" href="#ref-ward">Ward et al., 2005</a>), which this design does not use.</p>
+            </article>
+            <article class="info-card info-card--amber">
+              <p class="info-card__tag">Product</p>
+              <h3>A polymer that closes the loop</h3>
+              <p>PHA is an intracellular, biodegradable polyester. If the route works, waste carbon could become a useful biomaterial instead of an incineration or landfill burden.</p>
+            </article>
+          </div>
+
+          <h3>Project snapshot</h3>
+          <div class="snapshot">
+            <h4 class="snapshot__title">Core project information</h4>
+            <dl class="snapshot__grid">
+              <div>
+                <dt>Project title</dt>
+                <dd>LabCycle — Biological upcycling of polystyrene lab waste</dd>
+              </div>
+              <div>
+                <dt>Team name</dt>
+                <dd><span class="placeholder">[Team Name]</span></dd>
+              </div>
+              <div>
+                <dt>Group</dt>
+                <dd><span class="placeholder">[Group]</span></dd>
+              </div>
+              <div>
+                <dt>Chassis</dt>
+                <dd><em>Pseudomonas putida</em></dd>
+              </div>
+              <div>
+                <dt>Feedstock</dt>
+                <dd>Polystyrene (PS) labware</dd>
+              </div>
+              <div>
+                <dt>Product</dt>
+                <dd>Polyhydroxyalkanoate (PHA)</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd><span class="badge badge--info">Design stage</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 ENGINEERING DESIGN (DBTL) ================= -->
+    <section class="section section--tint" id="design" aria-labelledby="design-heading">
+      <div class="container section__layout">
+        <div class="section__aside">
+          <p class="section__kicker"><span class="section__num">02</span> Engineering</p>
+          <h2 class="section__title" id="design-heading">Engineering Design</h2>
+          <p class="section__subtitle">A Design–Build–Test–Learn plan for a multi-module route.</p>
+        </div>
+
+        <div class="section__body">
+          <p class="lead">We use the iGEM Design–Build–Test–Learn (DBTL) cycle to turn the LabCycle concept into a sequence of testable questions. Every activity below is currently a <strong>plan</strong>; experimental results will replace the prompts as work is completed.</p>
+
+          <ol class="cycle-strip">
+            <li><span aria-hidden="true">D</span> Design</li>
+            <li><span aria-hidden="true">B</span> Build</li>
+            <li><span aria-hidden="true">T</span> Test</li>
+            <li><span aria-hidden="true">L</span> Learn</li>
+          </ol>
+
+          <div class="dbtl-grid">
+            <article class="dbtl-card dbtl-card--d">
+              <div class="dbtl-card__top">
+                <span class="dbtl-card__letter" aria-hidden="true">D</span>
+                <span class="badge badge--planned">Planned</span>
+              </div>
+              <h4>Design</h4>
+              <p class="dbtl-card__goal">Choose a route that can be built and tested module by module.</p>
+              <ul>
+                <li>Select promoters and terminators for all modules and list every coding sequence.</li>
+                <li>Map the two separate lines: the styrene line (PS → styrene) and the benzoate line (benzoate → central metabolites → PHA).</li>
+                <li>Define success criteria and safety controls for handling styrene.</li>
+              </ul>
+              <p class="dbtl-card__output"><span>Output</span>Construct map, part list and test plan.</p>
+            </article>
+
+            <article class="dbtl-card dbtl-card--b">
+              <div class="dbtl-card__top">
+                <span class="dbtl-card__letter" aria-hidden="true">B</span>
+                <span class="badge badge--planned">Planned</span>
+              </div>
+              <h4>Build</h4>
+              <p class="dbtl-card__goal">Turn the maps into sequence-verified DNA and strains.</p>
+              <ul>
+                <li>Assemble the styrene-line PS degradation module (laccase–peroxidase) as a single test construct.</li>
+                <li>Clone the benzoate-line genes and <em>phaC</em> for expression in <em>P. putida</em>.</li>
+                <li>Confirm constructs by colony PCR and Sanger sequencing.</li>
+              </ul>
+              <p class="dbtl-card__output"><span>Output</span>Sequence-verified constructs and glycerol stocks.</p>
+            </article>
+
+            <article class="dbtl-card dbtl-card--t">
+              <div class="dbtl-card__top">
+                <span class="dbtl-card__letter" aria-hidden="true">T</span>
+                <span class="badge badge--planned">Planned</span>
+              </div>
+              <h4>Test</h4>
+              <p class="dbtl-card__goal">Measure each module on its own before combining them.</p>
+              <ul>
+                <li>Assay laccase and peroxidase activity and detect styrene release for the styrene line (e.g. GC–MS).</li>
+                <li>Monitor <em>P. putida</em> growth and benzoate-line intermediates.</li>
+                <li>Screen for PHA with Nile Red staining and confirm monomers by GC–MS.</li>
+              </ul>
+              <p class="dbtl-card__output"><span>Output</span>Activity, growth and polymer data.</p>
+            </article>
+
+            <article class="dbtl-card dbtl-card--l">
+              <div class="dbtl-card__top">
+                <span class="dbtl-card__letter" aria-hidden="true">L</span>
+                <span class="badge badge--planned">Planned</span>
+              </div>
+              <h4>Learn</h4>
+              <p class="dbtl-card__goal">Use the data to decide what to keep, change or drop.</p>
+              <ul>
+                <li>Compare each module against its success criteria.</li>
+                <li>Adjust promoters, enzyme pairing or culture conditions.</li>
+                <li>Record the decision in the Feedback and Revision log.</li>
+              </ul>
+              <p class="dbtl-card__output"><span>Output</span>Updated design and next-cycle brief.</p>
+            </article>
+          </div>
+
+          <div class="subhead">
+            <h3 id="circuits">Genetic circuits</h3>
+            <span class="badge badge--info">Schematic · not to scale</span>
+          </div>
+          <p>The design uses three genetic circuits (Figures 1–3) arranged as two separate lines that treat PS-derived products. The styrene line (Figure 1) converts polystyrene to styrene. The benzoate line starts at benzoate and runs through the benzoate pathway (Figure 2) to central metabolites, which feed PHA synthesis (Figure 3). The two lines are parallel: the design does not convert styrene to benzoate and does not use the phenylacetate route.</p>
+
+          <!-- Figure 1: PS degradation module -->
+          <figure class="figure">
+            <div class="figure__canvas" tabindex="0" role="group" aria-label="Scrollable diagram of the PS degradation module">
+              <svg viewBox="0 0 900 270" role="img" aria-labelledby="fig1-title fig1-desc">
+                <title id="fig1-title">PS degradation module: PS to styrene</title>
+                <desc id="fig1-desc">A genetic construct with the SynPro16 promoter, a laccase gene from Trametes versicolor, a peroxidase gene from Azotobacter beijerinckii, and the rrnB T1 terminator. The module is proposed to convert polystyrene to styrene.</desc>
+
+                <rect x="12" y="20" width="876" height="236" rx="20" fill="#eef9f5" stroke="#7cc9b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+                <line x1="48" y1="150" x2="852" y2="150" stroke="#12312e" stroke-width="3" stroke-linecap="round"/>
+
+                <rect x="245" y="2" width="410" height="56" rx="28" fill="#0e6f67"/>
+                <text x="450" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">PS Degradation Module</text>
+                <text x="450" y="46" text-anchor="middle" font-size="13.5" font-weight="600" font-style="italic" fill="#d7f4ee">Styrene line · PS → Styrene</text>
+
+                <!-- Promoter: SynPro16 -->
+                <path d="M104 150 V112 H132" fill="none" stroke="#0b5a53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M132 103 L147 112 L132 121 Z" fill="#0b5a53"/>
+                <text x="76" y="93" font-size="17" font-weight="700" font-style="italic" fill="#0b5a53">SynPro16</text>
+
+                <!-- Laccase -->
+                <path d="M210 108 H444 L486 150 L444 192 H210 Z" fill="#aee9e2" stroke="#0b5a53" stroke-width="2.4" stroke-linejoin="round"/>
+                <text x="328" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2e2b">Laccase</text>
+                <text x="328" y="171" text-anchor="middle" font-size="14.5" font-style="italic" fill="#12312e">(T. versicolor)</text>
+
+                <!-- Peroxidase -->
+                <path d="M500 108 H736 L778 150 L736 192 H500 Z" fill="#b9e9c5" stroke="#17704b" stroke-width="2.4" stroke-linejoin="round"/>
+                <text x="621" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#0c2e2b">Peroxidase</text>
+                <text x="621" y="171" text-anchor="middle" font-size="14.5" font-style="italic" fill="#12312e">(A. beijerinckii)</text>
+
+                <!-- Terminator: rrnB T1 -->
+                <line x1="812" y1="150" x2="812" y2="112" stroke="#12312e" stroke-width="3" stroke-linecap="round"/>
+                <line x1="792" y1="112" x2="832" y2="112" stroke="#12312e" stroke-width="3.4" stroke-linecap="round"/>
+                <text x="812" y="92" text-anchor="middle" font-size="17" font-weight="700" font-style="italic" fill="#0b5a53">rrnB T1</text>
+              </svg>
+            </div>
+            <p class="figure__hint">Narrow screen: swipe or scroll inside the diagram to see the full circuit.</p>
+            <figcaption><strong>Figure 1. Styrene line — PS degradation module (PS → styrene).</strong> A proposed two-enzyme oxidative system: laccase from <em>Trametes versicolor</em> and peroxidase from <em>A. beijerinckii</em>, expressed under the constitutive promoter SynPro16 and closed by the rrnB T1 terminator. This module forms the styrene line, which starts from polystyrene; release of styrene is the design hypothesis to be tested. Laccase- and peroxidase-driven oxidation of polystyrene has been reported separately (<a class="cite" href="#ref-pujol">Pujol et al., 2025</a>, using a laccase–mediator system on colloidal PS and reporting mainly low-molar-mass oligomers and oxidised aromatics rather than styrene; <a class="cite" href="#ref-du">Du et al., 2022</a>, using DyP peroxidases on pre-oxidised PS); the exact enzyme pairing, reaction conditions and styrene yield in our module remain to be tested.</figcaption>
+          </figure>
+
+          <!-- Figure 2: Benzoate pathway -->
+          <figure class="figure">
+            <div class="figure__canvas" tabindex="0" role="group" aria-label="Scrollable diagram of the benzoate pathway genetic circuit">
+              <svg viewBox="0 0 960 436" role="img" aria-labelledby="fig2-title fig2-desc">
+                <title id="fig2-title">Benzoate pathway genetic circuit in Pseudomonas putida</title>
+                <desc id="fig2-desc">Three modules convert benzoate to central metabolites. The benzoate oxidation module uses BenABC and BenD to make catechol. The catechol cleavage module uses CatA, CatB and CatC to make beta-ketoadipate. The beta-ketoadipate processing module uses PcaD, PcaJ and PcaF to make acetyl-CoA and succinyl-CoA. Each module is driven by a Psyn promoter and ended by a TrrnB terminator.</desc>
+
+                <rect x="12" y="18" width="936" height="252" rx="20" fill="#eef9f5" stroke="#7cc9b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+                <rect x="248" y="2" width="464" height="56" rx="28" fill="#0e6f67"/>
+                <text x="480" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Benzoate Pathway Genetic Circuit</text>
+                <text x="480" y="46" text-anchor="middle" font-size="13.5" font-weight="600" font-style="italic" fill="#d7f4ee">in Pseudomonas putida · benzoate line</text>
+
+                <!-- Module headers -->
+                <rect x="40" y="68" width="290" height="46" rx="12" fill="#c8f0e7"/>
+                <text x="185" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4a">Benzoate Oxidation Module</text>
+                <text x="185" y="104" text-anchor="middle" font-size="11" fill="#214c47">Benzoate → Catechol</text>
+
+                <rect x="348" y="68" width="290" height="46" rx="12" fill="#c8f0e7"/>
+                <text x="493" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4a">Catechol Cleavage Module</text>
+                <text x="493" y="104" text-anchor="middle" font-size="11" fill="#214c47">Catechol → β-ketoadipate</text>
+
+                <rect x="656" y="68" width="290" height="46" rx="12" fill="#c8f0e7"/>
+                <text x="801" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f4a">β-Ketoadipate Processing Module</text>
+                <text x="801" y="104" text-anchor="middle" font-size="10.2" fill="#214c47">β-ketoadipate → Acetyl-CoA + Succinyl-CoA</text>
+
+                <!-- Backbone -->
+                <line x1="40" y1="178" x2="936" y2="178" stroke="#12312e" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Circuit 1: promoter, BenABC, BenD, terminator -->
+                <path d="M62 178 V146 H86" fill="none" stroke="#0b5a53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M86 137 L100 146 L86 155 Z" fill="#0b5a53"/>
+                <text x="55" y="132" font-size="12.5" font-weight="700" font-style="italic" fill="#0b5a53">Psyn</text>
+
+                <path d="M112 152 H188 L204 178 L188 204 H112 Z" fill="#a9e6c4" stroke="#1d7a4e" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="150" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#0c2e2b">BenABC</text>
+
+                <path d="M212 152 H262 L278 178 L262 204 H212 Z" fill="#a9e6c4" stroke="#1d7a4e" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="238" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#0c2e2b">BenD</text>
+
+                <line x1="302" y1="178" x2="302" y2="146" stroke="#12312e" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="290" y1="146" x2="314" y2="146" stroke="#12312e" stroke-width="3.2" stroke-linecap="round"/>
+                <text x="302" y="132" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#0b5a53">TrrnB</text>
+
+                <!-- Circuit 2: promoter, CatA, CatB, CatC, terminator -->
+                <path d="M344 178 V146 H368" fill="none" stroke="#0b5a53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M368 137 L382 146 L368 155 Z" fill="#0b5a53"/>
+                <text x="335" y="132" font-size="12.5" font-weight="700" font-style="italic" fill="#0b5a53">Psyn</text>
+
+                <path d="M392 152 H442 L458 178 L442 204 H392 Z" fill="#bfe8f1" stroke="#25738a" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="422" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#0c2e2b">CatA</text>
+
+                <path d="M466 152 H516 L532 178 L516 204 H466 Z" fill="#bfe8f1" stroke="#25738a" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="496" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#0c2e2b">CatB</text>
+
+                <path d="M540 152 H590 L606 178 L590 204 H540 Z" fill="#bfe8f1" stroke="#25738a" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="570" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#0c2e2b">CatC</text>
+
+                <line x1="628" y1="178" x2="628" y2="146" stroke="#12312e" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="616" y1="146" x2="640" y2="146" stroke="#12312e" stroke-width="3.2" stroke-linecap="round"/>
+                <text x="628" y="132" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#0b5a53">TrrnB</text>
+
+                <!-- Circuit 3: promoter, PcaD, PcaJ, PcaF, terminator -->
+                <path d="M668 178 V146 H692" fill="none" stroke="#0b5a53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M692 137 L706 146 L692 155 Z" fill="#0b5a53"/>
+                <text x="659" y="132" font-size="12.5" font-weight="700" font-style="italic" fill="#0b5a53">Psyn</text>
+
+                <path d="M716 152 H760 L774 178 L760 204 H716 Z" fill="#ddd5f7" stroke="#6853b0" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="742" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#0c2e2b">PcaD</text>
+
+                <path d="M782 152 H826 L840 178 L826 204 H782 Z" fill="#ddd5f7" stroke="#6853b0" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="808" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#0c2e2b">PcaJ</text>
+
+                <path d="M848 152 H892 L906 178 L892 204 H848 Z" fill="#ddd5f7" stroke="#6853b0" stroke-width="2.2" stroke-linejoin="round"/>
+                <text x="874" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#0c2e2b">PcaF</text>
+
+                <line x1="926" y1="178" x2="926" y2="146" stroke="#12312e" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="914" y1="146" x2="938" y2="146" stroke="#12312e" stroke-width="3.2" stroke-linecap="round"/>
+                <text x="926" y="132" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#0b5a53">TrrnB</text>
+
+                <!-- Conversion pathway -->
+                <rect x="36" y="294" width="888" height="128" rx="18" fill="#f7fdfb" stroke="#8acfc1" stroke-width="1.6" stroke-dasharray="7 6"/>
+                <rect x="270" y="274" width="420" height="42" rx="21" fill="#bfece3"/>
+                <text x="480" y="291" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b4f4a">Benzoate Degradation Pathway</text>
+                <text x="480" y="306" text-anchor="middle" font-size="10.5" fill="#214c47">end products: Acetyl-CoA + Succinyl-CoA</text>
+
+                <rect x="64" y="328" width="118" height="58" rx="14" fill="#d9f3ee" stroke="#7ac3b5" stroke-width="1.8"/>
+                <text x="123" y="362" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c2e2b">Benzoate</text>
+
+                <line x1="192" y1="357" x2="218" y2="357" stroke="#0d6b62" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M228 357 L217 350 V364 Z" fill="#0d6b62"/>
+
+                <rect x="236" y="328" width="118" height="58" rx="14" fill="#d9f3ee" stroke="#7ac3b5" stroke-width="1.8"/>
+                <text x="295" y="362" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c2e2b">Catechol</text>
+
+                <line x1="364" y1="357" x2="390" y2="357" stroke="#0d6b62" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M400 357 L389 350 V364 Z" fill="#0d6b62"/>
+
+                <rect x="408" y="328" width="148" height="58" rx="14" fill="#d9f3ee" stroke="#7ac3b5" stroke-width="1.8"/>
+                <text x="482" y="362" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c2e2b">β-Ketoadipate</text>
+
+                <line x1="566" y1="357" x2="594" y2="357" stroke="#0d6b62" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M604 357 L593 350 V364 Z" fill="#0d6b62"/>
+
+                <rect x="612" y="328" width="272" height="58" rx="14" fill="#c9f0e6" stroke="#2f9688" stroke-width="1.8"/>
+                <text x="748" y="351" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0b4f4a">Acetyl-CoA + Succinyl-CoA</text>
+                <text x="748" y="370" text-anchor="middle" font-size="11" fill="#355c56">central carbon metabolites</text>
+              </svg>
+            </div>
+            <p class="figure__hint">Narrow screen: swipe or scroll inside the diagram to see the full circuit.</p>
+            <figcaption><strong>Figure 2. Benzoate line — benzoate pathway genetic circuit in <em>Pseudomonas putida</em>.</strong> This line starts at benzoate and is separate from the styrene line; the design does not convert styrene to benzoate, and the phenylacetate route is not used. Benzoate is oxidised to catechol (BenABC, BenD), cleaved to β-ketoadipate (CatA, CatB, CatC) and processed to acetyl-CoA and succinyl-CoA (PcaD, PcaJ, PcaF). The three modules are driven by Psyn (SynPro16) and ended by TrrnB (rrnB T1). This pathway links aromatic breakdown to central carbon metabolism and supplies precursors for PHA synthesis (<a class="cite" href="#ref-harwood">Harwood &amp; Parales, 1996</a>).</figcaption>
+          </figure>
+
+          <!-- Figure 3: PHA synthesis -->
+          <figure class="figure">
+            <div class="figure__canvas" tabindex="0" role="group" aria-label="Scrollable diagram of the PHA synthesis genetic circuit">
+              <svg viewBox="0 0 900 430" role="img" aria-labelledby="fig3-title fig3-desc">
+                <title id="fig3-title">PHA synthesis genetic circuit and pathway in Pseudomonas putida</title>
+                <desc id="fig3-desc">The phaC gene is expressed from the SynPro16 promoter and ended by the rrnB T1 terminator. Acetyl-CoA and succinyl-CoA enter fatty acid biosynthesis to form 3-hydroxyacyl-CoA precursors, which PhaC polymerises into PHA, a biodegradable polymer.</desc>
+
+                <rect x="12" y="18" width="876" height="196" rx="20" fill="#eef9f5" stroke="#7cc9b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+                <rect x="264" y="2" width="372" height="56" rx="28" fill="#0e6f67"/>
+                <text x="450" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">PHA Synthesis Genetic Circuit</text>
+                <text x="450" y="46" text-anchor="middle" font-size="13.5" font-weight="600" font-style="italic" fill="#d7f4ee">in Pseudomonas putida</text>
+
+                <rect x="56" y="54" width="788" height="118" rx="16" fill="#fbfefd" stroke="#c7e6de" stroke-width="1.6"/>
+                <line x1="96" y1="118" x2="806" y2="118" stroke="#173b37" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Promoter: SynPro16 -->
+                <path d="M128 118 V86 H154" fill="none" stroke="#0b5a53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M154 77 L170 86 L154 95 Z" fill="#0b5a53"/>
+                <text x="104" y="74" font-size="15.5" font-weight="700" font-style="italic" fill="#0b5a53">SynPro16</text>
+
+                <!-- phaC -->
+                <path d="M250 86 H584 L628 118 L584 150 H250 Z" fill="#ffd08a" stroke="#b86f1a" stroke-width="2.4" stroke-linejoin="round"/>
+                <text x="414" y="127" text-anchor="middle" font-size="24" font-weight="700" font-style="italic" fill="#0c2e2b">phaC</text>
+
+                <!-- Terminator: rrnB T1 -->
+                <line x1="728" y1="118" x2="728" y2="86" stroke="#12312e" stroke-width="3" stroke-linecap="round"/>
+                <line x1="708" y1="86" x2="748" y2="86" stroke="#12312e" stroke-width="3.4" stroke-linecap="round"/>
+                <text x="728" y="72" text-anchor="middle" font-size="15.5" font-weight="700" font-style="italic" fill="#0b5a53">rrnB T1</text>
+
+                <text x="450" y="198" text-anchor="middle" font-size="13" font-style="italic" fill="#3e5c57">Encodes PhaC, the key enzyme for PHA synthesis</text>
+
+                <!-- Downward arrow -->
+                <line x1="450" y1="222" x2="450" y2="242" stroke="#0e6f67" stroke-width="5" stroke-linecap="round"/>
+                <path d="M450 254 L438 239 H462 Z" fill="#0e6f67"/>
+
+                <!-- Pathway panel -->
+                <rect x="30" y="276" width="840" height="132" rx="18" fill="#f7fdfb" stroke="#8acfc1" stroke-width="1.6" stroke-dasharray="7 6"/>
+                <rect x="310" y="256" width="280" height="40" rx="20" fill="#0e6f67"/>
+                <text x="450" y="281" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">PHA Synthesis Pathway</text>
+
+                <rect x="48" y="308" width="122" height="66" rx="14" fill="#d9f3ee" stroke="#7ac3b5" stroke-width="1.8"/>
+                <text x="109" y="336" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c2e2b">Acetyl-CoA /</text>
+                <text x="109" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c2e2b">Succinyl-CoA</text>
+
+                <line x1="176" y1="341" x2="186" y2="341" stroke="#0d6b62" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M196 341 L185 334 V348 Z" fill="#0d6b62"/>
+
+                <rect x="202" y="308" width="112" height="66" rx="14" fill="#d9f3ee" stroke="#7ac3b5" stroke-width="1.8"/>
+                <text x="258" y="336" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c2e2b">Fatty Acid</text>
+                <text x="258" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c2e2b">Biosynthesis</text>
+
+                <line x1="320" y1="341" x2="330" y2="341" stroke="#0d6b62" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M340 341 L329 334 V348 Z" fill="#0d6b62"/>
+
+                <rect x="346" y="308" width="154" height="66" rx="14" fill="#d9f3ee" stroke="#7ac3b5" stroke-width="1.8"/>
+                <text x="423" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c2e2b">3-Hydroxyacyl-CoA</text>
+                <text x="423" y="352" text-anchor="middle" font-size="11.2" fill="#355c56">(PHA Precursors)</text>
+
+                <line x1="506" y1="341" x2="516" y2="341" stroke="#0d6b62" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M526 341 L515 334 V348 Z" fill="#0d6b62"/>
+
+                <rect x="532" y="308" width="120" height="66" rx="14" fill="#ffd08a" stroke="#b86f1a" stroke-width="1.8"/>
+                <text x="592" y="338" text-anchor="middle" font-size="17" font-weight="700" fill="#0c2e2b">PhaC</text>
+                <text x="592" y="356" text-anchor="middle" font-size="11" fill="#6a4a17">synthase</text>
+
+                <line x1="658" y1="341" x2="668" y2="341" stroke="#0d6b62" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M678 341 L667 334 V348 Z" fill="#0d6b62"/>
+
+                <rect x="684" y="308" width="168" height="66" rx="14" fill="#c9f2e4" stroke="#2f9688" stroke-width="1.8"/>
+                <text x="768" y="334" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0b4f4a">PHA</text>
+                <text x="768" y="350" text-anchor="middle" font-size="10.8" fill="#355c56">(Biodegradable</text>
+                <text x="768" y="363" text-anchor="middle" font-size="10.8" fill="#355c56">Polymer)</text>
+              </svg>
+            </div>
+            <p class="figure__hint">Narrow screen: swipe or scroll inside the diagram to see the full circuit.</p>
+            <figcaption><strong>Figure 3. PHA synthesis module in <em>Pseudomonas putida</em> (downstream of the benzoate line).</strong> The synthase gene <em>phaC</em> (candidate Registry part BBa_K125503) is expressed from SynPro16 and closed by rrnB T1. Acetyl-CoA and succinyl-CoA from the benzoate line feed the precursor-supply steps shown in the figure and generate 3-hydroxyacyl-CoA precursors, which PhaC polymerises into PHA (see the template check on this step). <em>P. putida</em> KT2440 can be engineered to produce short-chain-length PHA (<a class="cite" href="#ref-manoli">Manoli et al., 2023</a>), and <em>P. putida</em> CA-3 accumulates PHA from styrene via a phenylacetate route (<a class="cite" href="#ref-ward">Ward et al., 2005</a>), which this design does not use; our own yields are not yet measured.</figcaption>
+          </figure>
+
+          <p class="diagram-key"><strong>How to read the diagrams:</strong> bent arrows mark promoters (SynPro16; labelled Psyn in Figure 2), T-bars mark terminators (rrnB T1; labelled TrrnB in Figure 2), block arrows mark coding regions, and thin arrows in the pathway strips show chemical conversions. The diagrams are simplified schematics and are not drawn to scale.</p>
+
+          <h3>Parts and sources</h3>
+          <section class="table-wrap" aria-label="Parts and sources table, scroll horizontally if needed" tabindex="0">
+            <table class="data-table">
+              <caption class="sr-only">Genetic elements used in the LabCycle design, their roles and sources</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Element</th>
+                  <th scope="col">Role in the design</th>
+                  <th scope="col">Source / registry link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SynPro16</strong></td>
+                  <td>Constitutive promoter used in every construct shown in Figures 1–3 (labelled Psyn in Figure 2).</td>
+                  <td>Design choice; no Registry part confirmed yet — add a Registry ID if one exists, or cite the sequence source.</td>
+                </tr>
+                <tr>
+                  <td><strong>rrnB T1</strong></td>
+                  <td>Transcriptional terminator used in every construct shown in Figures 1–3 (labelled TrrnB in Figure 2).</td>
+                  <td>Design choice; Registry part <a href="https://registry.igem.org/parts/bba-b0010" target="_blank" rel="noopener noreferrer">BBa_B0010</a> (T1 from <em>E. coli</em> rrnB) is the standard match — confirm it is the terminator used in your constructs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Laccase</strong> (<em>T. versicolor</em>)</td>
+                  <td>Proposed oxidation of polystyrene in the PS degradation module (styrene line).</td>
+                  <td>Literature basis: <a href="#ref-pujol">Pujol et al., 2025</a> (laccase–mediator system on colloidal PS; not a stand-alone enzyme). See template check below about BBa_K863006.</td>
+                </tr>
+                <tr>
+                  <td><strong>Peroxidase</strong> (<em>Azotobacter beijerinckii</em>)</td>
+                  <td>Proposed oxidative step in the PS degradation module (styrene line; hydroquinone peroxidase from <em>A. beijerinckii</em> HM121).</td>
+                  <td>Literature basis: <a href="#ref-nakamiya">Nakamiya et al., 1997</a>. <a href="#ref-du">Du et al., 2022</a> studied different DyP peroxidases on pre-oxidised PS.</td>
+                </tr>
+                <tr>
+                  <td><strong>BenABC, BenD</strong></td>
+                  <td>Benzoate → catechol (benzoate oxidation module, benzoate line).</td>
+                  <td><em>P. putida</em> benzoate pathway; see <a href="#ref-harwood">Harwood &amp; Parales, 1996</a>.</td>
+                </tr>
+                <tr>
+                  <td><strong>CatA, CatB, CatC</strong></td>
+                  <td>Catechol → β-ketoadipate (catechol cleavage module, benzoate line).</td>
+                  <td><em>P. putida</em> catechol branch of the β-ketoadipate pathway (<a href="#ref-harwood">Harwood &amp; Parales, 1996</a>).</td>
+                </tr>
+                <tr>
+                  <td><strong>PcaD, PcaJ, PcaF</strong></td>
+                  <td>β-Ketoadipate → acetyl-CoA + succinyl-CoA (benzoate line).</td>
+                  <td><em>P. putida</em> β-ketoadipate processing pathway (<a href="#ref-harwood">Harwood &amp; Parales, 1996</a>).</td>
+                </tr>
+                <tr>
+                  <td><strong>phaC</strong></td>
+                  <td>PHA synthase; polymerises 3-hydroxyacyl-CoA precursors into PHA (benzoate line).</td>
+                  <td>Registry part <a href="https://registry.igem.org/parts/bba-k125503" target="_blank" rel="noopener noreferrer">BBa_K125503</a> (phaC BioPlastic polyhydroxybutyrate synthesis pathway, <em>Synechocystis</em> sp. PCC6803).</td>
+                </tr>
+                <tr>
+                  <td><strong>BBa_K863006</strong></td>
+                  <td>Candidate laccase coding sequence (<em>E. coli</em> laccase ORF).</td>
+                  <td>Registry part <a href="https://registry.igem.org/parts/bba-k863006" target="_blank" rel="noopener noreferrer">BBa_K863006</a>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 模板检查提示：正式提交前确认并删除 -->
+          <div class="callout callout--warn template-note" role="note">
+            <span class="callout__icon" aria-hidden="true">!</span>
+            <div>
+              <p class="callout__title">Template check — confirm before submission</p>
+              <ul>
+                <li><strong>Part link corrected:</strong> the brief listed <code>bba-k863006henry</code>, which did not resolve. The working Registry entry is <a href="https://registry.igem.org/parts/bba-k863006" target="_blank" rel="noopener noreferrer">BBa_K863006</a>.</li>
+                <li><strong>Laccase source differs:</strong> Figure 1 specifies a laccase from <em>T. versicolor</em>, while BBa_K863006 is annotated as an <em>E. coli</em> laccase ORF. Confirm the intended part or replace the sequence.</li>
+                <li><strong>Peroxidase source:</strong> Figure 1 and the table use peroxidase from <em>Azotobacter beijerinckii</em> (hydroquinone peroxidase; <a href="#ref-nakamiya">Nakamiya et al., 1997</a>). <a href="#ref-du">Du et al., 2022</a> studied different DyP peroxidases from <em>T. curvata</em> and <em>Nostocaceae</em> — confirm which enzyme and source you intend to use.</li>
+                <li><strong>Two separate lines:</strong> the styrene line (Figure 1, PS → styrene) and the benzoate line (Figures 2–3, starting at benzoate) are separate, parallel routes that treat PS-derived products — the styrene line releases styrene from polystyrene, and the benzoate line converts benzoate to PHA — not a single styrene → benzoate chain. The design does not use the phenylacetate route.</li>
+                <li><strong>Reaction conditions:</strong> reported PS oxidation depends on a laccase–mediator system (e.g., HBT; <a href="#ref-pujol">Pujol et al., 2025</a>) or pre-oxidation and H<sub>2</sub>O<sub>2</sub> (<a href="#ref-du">Du et al., 2022</a>). Confirm whether these conditions fit your chassis and module.</li>
+                <li><strong>Pathway genes and precursor supply:</strong> in the standard β-ketoadipate pathway, PcaD (enol-lactone hydrolase) acts together with CatA, CatB and CatC to form β-ketoadipate, and PcaI partners PcaJ in 3-oxoadipate CoA-transferase — Figure 2 currently groups PcaD with PcaJ and PcaF and omits PcaI. In Figure 3, the step from acetyl-CoA to 3-hydroxyacyl-CoA is simplified: short-chain PHA from acetyl-CoA typically uses PhaA and PhaB (<em>phaCAB</em>; <a href="#ref-manoli">Manoli et al., 2023</a>), and succinyl-CoA enters the TCA cycle rather than PHA precursors. Confirm the final gene set and revise the diagrams if needed.</li>
+                <li><strong>Part numbers:</strong> rrnB T1 matches Registry part <a href="https://registry.igem.org/parts/bba-b0010" target="_blank" rel="noopener noreferrer">BBa_B0010</a> (confirm); no Registry part for SynPro16 has been confirmed — provide an ID or sequence source. Confirm that <em>phaC</em> from BBa_K125503 is the sequence you plan to express in <em>P. putida</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 INTEGRATED HUMAN PRACTICES ================= -->
+    <section class="section" id="ihp" aria-labelledby="ihp-heading">
+      <div class="container section__layout">
+        <div class="section__aside">
+          <p class="section__kicker"><span class="section__num">03</span> Human Practices</p>
+          <h2 class="section__title" id="ihp-heading">Integrated Human Practices</h2>
+          <p class="section__subtitle">A recycling route has to work for the people who collect, handle and regulate the waste.</p>
+        </div>
+
+        <div class="section__body">
+          <p class="lead">A biological route is only half of a recycling system. Collection, decontamination, biosafety and acceptance by lab users decide whether lab plastic actually returns to a circular flow (<a class="cite" href="#ref-schell">Schell et al., 2026</a>). Our iHP plan maps those non-technical questions and records how stakeholder input changes the design.</p>
+
+          <h3>Who is affected?</h3>
+          <div class="stakeholder-grid">
+            <article class="stakeholder-card">
+              <span class="stakeholder-card__num" aria-hidden="true">01</span>
+              <h4>Researchers &amp; lab managers</h4>
+              <p>What would make sorting clean polystyrene labware easy enough to do every day?</p>
+            </article>
+            <article class="stakeholder-card">
+              <span class="stakeholder-card__num" aria-hidden="true">02</span>
+              <h4>Biosafety &amp; EHS staff</h4>
+              <p>Which contamination and containment rules apply before labware can leave the lab?</p>
+            </article>
+            <article class="stakeholder-card">
+              <span class="stakeholder-card__num" aria-hidden="true">03</span>
+              <h4>Waste handlers &amp; recyclers</h4>
+              <p>What feedstock quality and volume would make a separate collection stream viable?</p>
+            </article>
+            <article class="stakeholder-card">
+              <span class="stakeholder-card__num" aria-hidden="true">04</span>
+              <h4>Community &amp; environment</h4>
+              <p>Does the route reduce environmental harm compared with incineration or landfill?</p>
+            </article>
+          </div>
+
+          <h3>Questions we will ask</h3>
+          <ul>
+            <li><strong>Segregation:</strong> which polystyrene items can be source-separated, and how clean must they be?</li>
+            <li><strong>Safety:</strong> how should labware be decontaminated, stored and transported before biological treatment?</li>
+            <li><strong>Value:</strong> what scale, logistics and co-products would make the process worthwhile for a lab or campus?</li>
+          </ul>
+
+          <h3>Engagement and insight log</h3>
+          <p>This table is a template. Replace each row with a real engagement activity, record what you learned, and state how it changed the design.</p>
+          <section class="table-wrap" aria-label="Stakeholder engagement log template, scroll horizontally if needed" tabindex="0">
+            <table class="data-table">
+              <caption class="sr-only">Stakeholder engagement and insight log template</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Stakeholder</th>
+                  <th scope="col">Method</th>
+                  <th scope="col">What we learned</th>
+                  <th scope="col">Influence on design</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>[e.g., Lab manager]</td>
+                  <td>[Interview]</td>
+                  <td>To be added</td>
+                  <td>To be added</td>
+                  <td><span class="badge badge--planned">Planned</span></td>
+                </tr>
+                <tr>
+                  <td>[e.g., Biosafety officer]</td>
+                  <td>[Consultation]</td>
+                  <td>To be added</td>
+                  <td>To be added</td>
+                  <td><span class="badge badge--planned">Planned</span></td>
+                </tr>
+                <tr>
+                  <td>[e.g., Waste handler]</td>
+                  <td>[Site visit]</td>
+                  <td>To be added</td>
+                  <td>To be added</td>
+                  <td><span class="badge badge--planned">Planned</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <div class="callout callout--note" role="note">
+            <span class="callout__icon" aria-hidden="true">i</span>
+            <div>
+              <p class="callout__title">Keep the record honest</p>
+              <p>Only log conversations that actually happened. Ask permission before quoting someone, keep notes in an accessible folder, and link each insight to a concrete design decision in the next section.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 FEEDBACK AND REVISION ================= -->
+    <section class="section section--tint" id="revision" aria-labelledby="revision-heading">
+      <div class="container section__layout">
+        <div class="section__aside">
+          <p class="section__kicker"><span class="section__num">04</span> Iteration</p>
+          <h2 class="section__title" id="revision-heading">Feedback and Revision</h2>
+          <p class="section__subtitle">What changed, why it changed and what we learned.</p>
+        </div>
+
+        <div class="section__body">
+          <p class="lead">Engineering is iterative. This log records feedback from experiments, literature, stakeholders and instructors, and links each piece of feedback to a concrete revision in the design.</p>
+
+          <h3>Principles already reflected in this template</h3>
+          <ul>
+            <li><strong>Test modules separately.</strong> Each genetic module can be built and evaluated on its own, so a problem in one step does not invalidate the whole route.</li>
+            <li><strong>Separate plans from evidence.</strong> Activities are labelled “Planned” until data exist; no experimental result is implied by this starter page.</li>
+            <li><strong>Treat safety and collection as design requirements.</strong> Biosafety, feedstock quality and lab logistics are part of the problem definition, not afterthoughts.</li>
+          </ul>
+
+          <h3>Revision log</h3>
+          <p>Add one row after each DBTL cycle or stakeholder conversation. A useful entry says what was observed, what changed and why.</p>
+          <section class="table-wrap" aria-label="Feedback and revision log template, scroll horizontally if needed" tabindex="0">
+            <table class="data-table">
+              <caption class="sr-only">Feedback and revision log template</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Feedback or observation</th>
+                  <th scope="col">Revision made</th>
+                  <th scope="col">Evidence link</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>[YYYY-MM-DD]</td>
+                  <td>Experiment</td>
+                  <td>To be added after the first assay</td>
+                  <td>To be added</td>
+                  <td>[Notebook / data link]</td>
+                  <td><span class="badge badge--planned">Planned</span></td>
+                </tr>
+                <tr>
+                  <td>[YYYY-MM-DD]</td>
+                  <td>Stakeholder</td>
+                  <td>To be added after engagement</td>
+                  <td>To be added</td>
+                  <td>[Interview summary link]</td>
+                  <td><span class="badge badge--planned">Planned</span></td>
+                </tr>
+                <tr>
+                  <td>[YYYY-MM-DD]</td>
+                  <td>Instructor / judge</td>
+                  <td>To be added</td>
+                  <td>To be added</td>
+                  <td>[Notes link]</td>
+                  <td><span class="badge badge--planned">Planned</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <div class="callout callout--note" role="note">
+            <span class="callout__icon" aria-hidden="true">i</span>
+            <div>
+              <p class="callout__title">Describe revisions as “before → after → why”</p>
+              <p>For example: “Before: one combined construct. After: three separate constructs. Why: a failure in one module would otherwise be difficult to diagnose.” This format makes the learning visible to readers and judges.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 CONCLUSION AND NEXT STEPS ================= -->
+    <section class="section" id="next-steps" aria-labelledby="next-steps-heading">
+      <div class="container section__layout">
+        <div class="section__aside">
+          <p class="section__kicker"><span class="section__num">05</span> Outlook</p>
+          <h2 class="section__title" id="next-steps-heading">Conclusion and Next Steps</h2>
+          <p class="section__subtitle">From a clear concept to evidence, one module at a time.</p>
+        </div>
+
+        <div class="section__body">
+          <p class="lead">LabCycle is currently a design-stage proposal to turn polystyrene lab waste into PHA with two separate biological lines that treat PS-derived products. The concept is specific enough to test: three genetic circuits, a defined DBTL plan and a stakeholder engagement plan.</p>
+
+          <div class="compare-grid">
+            <article class="compare-card compare-card--now">
+              <h4>Where we are</h4>
+              <ul>
+                <li>Three genetic circuits (Figures 1–3) organised as two separate lines: the styrene line (PS degradation) and the benzoate line (benzoate pathway and PHA synthesis).</li>
+                <li>A short list of Registry parts and primary literature supporting each module.</li>
+                <li>A DBTL and iHP framework ready to receive real data.</li>
+              </ul>
+            </article>
+            <article class="compare-card compare-card--next">
+              <h4>What we still need to prove</h4>
+              <ul>
+                <li>Styrene can be produced from PS labware by the styrene line at useful rates under safe conditions.</li>
+                <li>Benzoate, a PS-derived product, can be converted to PHA by the benzoate line without unacceptable toxicity to the chassis.</li>
+                <li>Feedstock can be collected, decontaminated and supplied reliably.</li>
+                <li>The route offers an environmental benefit over current disposal options.</li>
+              </ul>
+            </article>
+          </div>
+
+          <h3>Suggested next steps</h3>
+          <p class="small">The phases below are illustrative. Edit the timing and tasks to match your lab schedule and resources.</p>
+          <div class="milestone-grid">
+            <article class="milestone">
+              <p class="milestone__phase">Phase 01 · Weeks 1–4</p>
+              <h4>Build and verify</h4>
+              <p>Assemble constructs, confirm sequences and check enzyme expression.</p>
+              <span class="badge badge--planned">Planned</span>
+            </article>
+            <article class="milestone">
+              <p class="milestone__phase">Phase 02 · Weeks 5–8</p>
+              <h4>Test each module</h4>
+              <p>Measure styrene-line PS degradation, benzoate-line pathway activity and PHA accumulation.</p>
+              <span class="badge badge--planned">Planned</span>
+            </article>
+            <article class="milestone">
+              <p class="milestone__phase">Phase 03 · Weeks 9–12</p>
+              <h4>Integrate and review</h4>
+              <p>Run combined assays (each line separately and, if feasible, both in parallel), estimate a preliminary mass balance and revise with iHP feedback.</p>
+              <span class="badge badge--planned">Planned</span>
+            </article>
+          </div>
+
+          <h3>Open questions and risks</h3>
+          <div class="callout callout--warn" role="note">
+            <span class="callout__icon" aria-hidden="true">!</span>
+            <div>
+              <ul>
+                <li><strong>Styrene volatility and toxicity:</strong> how will styrene be contained and kept below toxic thresholds for the chassis?</li>
+                <li><strong>Two-line integration:</strong> how will the styrene line produce styrene from PS and the benzoate line convert benzoate to PHA, and can both run efficiently in the same process?</li>
+                <li><strong>Reaction conditions and mediators:</strong> can a laccase–mediator system and peroxidase/H<sub>2</sub>O<sub>2</sub> be combined safely with living cells?</li>
+                <li><strong>Feedstock quality:</strong> how clean must the polystyrene be, and what contaminants or additives remain?</li>
+                <li><strong>Process value:</strong> how does biological upcycling compare with mechanical recycling on energy, cost and life-cycle emissions?</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="closing-note">Our goal is not just a degradation pathway, but a credible loop: waste collected from labs, converted by microbes, and returned as a biodegradable material.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 TEAM ATTRIBUTIONS ================= -->
+    <section class="section section--tint" id="team" aria-labelledby="team-heading">
+      <div class="container section__layout">
+        <div class="section__aside">
+          <p class="section__kicker"><span class="section__num">06</span> Team</p>
+          <h2 class="section__title" id="team-heading">Team Attributions</h2>
+          <p class="section__subtitle">Who did what, and who is responsible for each part of the project.</p>
+        </div>
+
+        <div class="section__body">
+          <p class="lead">iGEM asks teams to be transparent about who contributed to each part of the project. The cards below list each LabCycle member with their campus code, grade, main responsibility and a short introduction.</p>
+
+          <div class="card-grid">
+            <article class="info-card">
+              <p class="info-card__tag">BBSZ · Grade 9</p>
+              <h3>Sophia Xu</h3>
+              <p class="member-role">Impacts</p>
+              <p>Responsible for the Impacts part of LabCycle: examining how the project could affect laboratories, waste systems and the environment, and which outcomes the team should measure to judge whether the route is a real improvement.</p>
+            </article>
+            <article class="info-card info-card--teal">
+              <p class="info-card__tag">BIHZ · Grade 8</p>
+              <h3>Cindy Xing</h3>
+              <p class="member-role">Why we chose this topic</p>
+              <p>Responsible for explaining why the team chose this topic: the problem of laboratory plastic waste, why polystyrene labware is the focus, and why a biological recycling route is worth exploring.</p>
+            </article>
+            <article class="info-card info-card--amber">
+              <p class="info-card__tag">BBSZ · Grade 8</p>
+              <h3>Zirong Sun</h3>
+              <p class="member-role">Interviews &amp; questionnaire</p>
+              <p>Responsible for the interviews and questionnaire: preparing questions for stakeholders and turning their responses into notes for the Human Practices and Feedback sections.</p>
+            </article>
+            <article class="info-card info-card--teal">
+              <p class="info-card__tag">BISZ · Grade 10</p>
+              <h3>Henry Feng</h3>
+              <p class="member-role">DBTL cycle 3</p>
+              <p>Responsible for DBTL cycle 3, helping the team test and refine the design in the third round of the Design–Build–Test–Learn process.</p>
+            </article>
+            <article class="info-card info-card--amber">
+              <p class="info-card__tag">BISZ · Grade 9</p>
+              <h3>Helen Hu</h3>
+              <p class="member-role">Stakeholders</p>
+              <p>Responsible for stakeholder engagement: identifying the people affected by laboratory plastic disposal and preparing the questions that bring their views into the project.</p>
+            </article>
+            <article class="info-card">
+              <p class="info-card__tag">BBCD · Grade 7</p>
+              <h3>Lena Liang</h3>
+              <p class="member-role">Existing solutions</p>
+              <p>Responsible for reviewing existing solutions to plastic waste and laboratory plastic recycling, so the team can explain what is already being done and where LabCycle fits in.</p>
+            </article>
+            <article class="info-card info-card--amber">
+              <p class="info-card__tag">BIPH · Grade 8</p>
+              <h3>Leo Shan</h3>
+              <p class="member-role">DBTL cycle 1</p>
+              <p>Responsible for DBTL cycle 1, covering the first Design–Build–Test–Learn round and the early design decisions that start the project.</p>
+            </article>
+            <article class="info-card">
+              <p class="info-card__tag">BIWH · Grade 8</p>
+              <h3>Caleb Wang</h3>
+              <p class="member-role">Wiki development</p>
+              <p>Responsible for the team's Wiki: building and maintaining the website that presents the project, writing and updating the pages, and making sure the content is clear, complete and ready for submission.</p>
+            </article>
+            <article class="info-card info-card--teal">
+              <p class="info-card__tag">BIPH · Grade 10</p>
+              <h3>Patrick Luo</h3>
+              <p class="member-role">DBTL cycle 2 &amp; game</p>
+              <p>Responsible for DBTL cycle 2 and co-develops the game activity, linking the second Design–Build–Test–Learn round with the team's outreach materials.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07 REFERENCES ================= -->
+    <section class="section" id="references" aria-labelledby="references-heading">
+      <div class="container section__layout">
+        <div class="section__aside">
+          <p class="section__kicker"><span class="section__num">07</span> Sources</p>
+          <h2 class="section__title" id="references-heading">References</h2>
+          <p class="section__subtitle">Literature, Registry parts and working links used in this template.</p>
+        </div>
+
+        <div class="section__body">
+          <p class="lead">References are listed alphabetically by first author or source. External links open in a new tab; in-text citations jump to the matching entry below.</p>
+
+          <ol class="ref-list">
+            <li id="ref-du">
+              Du, Y., Yao, C., Dou, M., Wu, J., Su, L., &amp; Xia, W. (2022). Oxidative degradation of pre-oxidated polystyrene plastics by dye decolorizing peroxidases from <em>Thermomonospora curvata</em> and <em>Nostocaceae</em>. <em>Journal of Hazardous Materials, 436</em>, 129265. <a href="https://doi.org/10.1016/j.jhazmat.2022.129265" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jhazmat.2022.129265</a>
+            </li>
+            <li id="ref-gates">
+              Gates, E. G., &amp; Crook, N. (2024). The biochemical mechanisms of plastic biodegradation. <em>FEMS Microbiology Reviews, 48</em>(6), fuae027. <a href="https://doi.org/10.1093/femsre/fuae027" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/femsre/fuae027</a>
+            </li>
+            <li id="ref-harwood">
+              Harwood, C. S., &amp; Parales, R. E. (1996). The β-ketoadipate pathway and the biology of self-identity. <em>Annual Review of Microbiology, 50</em>, 553–590. <a href="https://doi.org/10.1146/annurev.micro.50.1.553" target="_blank" rel="noopener noreferrer">https://doi.org/10.1146/annurev.micro.50.1.553</a>
+            </li>
+            <li id="ref-b0010">
+              iGEM Registry of Standard Biological Parts. (n.d.). <em>BBa_B0010: T1 from E. coli rrnB</em>. Retrieved December 23, 2026, from <a href="https://registry.igem.org/parts/bba-b0010" target="_blank" rel="noopener noreferrer">https://registry.igem.org/parts/bba-b0010</a>
+            </li>
+            <li id="ref-k125503">
+              iGEM Registry of Standard Biological Parts. (n.d.). <em>BBa_K125503: phaC BioPlastic polyhydroxybutyrate synthesis pathway (origin PCC6803 slr1830)</em>. Retrieved December 23, 2026, from <a href="https://registry.igem.org/parts/bba-k125503" target="_blank" rel="noopener noreferrer">https://registry.igem.org/parts/bba-k125503</a>
+            </li>
+            <li id="ref-k863006">
+              iGEM Registry of Standard Biological Parts. (n.d.). <em>BBa_K863006: ecol laccase from E. coli</em>. Retrieved December 23, 2026, from <a href="https://registry.igem.org/parts/bba-k863006" target="_blank" rel="noopener noreferrer">https://registry.igem.org/parts/bba-k863006</a>
+            </li>
+            <li id="ref-manoli">
+              Manoli, M.-T., Blanco, F. G., Rivero-Buceta, V., Kniewel, R., Herrera Alarcon, S., Salgado, S., &amp; Prieto, M. A. (2023). Heterologous constitutive production of short-chain-length polyhydroxyalkanoates in <em>Pseudomonas putida</em> KT2440: the involvement of IbpA inclusion body protein. <em>Frontiers in Bioengineering and Biotechnology, 11</em>, 1275036. <a href="https://doi.org/10.3389/fbioe.2023.1275036" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fbioe.2023.1275036</a>
+            </li>
+            <li id="ref-nakamiya">
+              Nakamiya, K., Sakasita, G., Ooi, T., &amp; Kinoshita, S. (1997). Enzymatic degradation of polystyrene by hydroquinone peroxidase of <em>Azotobacter beijerinckii</em> HM121. <em>Journal of Fermentation and Bioengineering, 84</em>(5), 480–482. <a href="https://doi.org/10.1016/S0922-338X(97)82013-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S0922-338X(97)82013-2</a>
+            </li>
+            <li id="ref-pujol">
+              Pujol, M., Gonsales, S. A., Seksek, F., Berrin, J.-G., Bissaro, B., &amp; Taton, D. (2025). Harnessing colloidal dispersion for laccase-driven enzymatic depolymerization of polystyrene. <em>Angewandte Chemie International Edition, 65</em>(1), e13937. <a href="https://doi.org/10.1002/anie.202513937" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/anie.202513937</a>
+            </li>
+            <li id="ref-schell">
+              Schell, B. R., Emmerich, A.-K., Nazneen, A., Widenmeyer, M., Weidenkaff, A., &amp; Bruns, N. (2026). From waste to resource: The untapped value of the separate collection of single-use laboratory plastics to enable recycling. <em>PLOS Sustainability and Transformation, 5</em>(9), e0000225. <a href="https://doi.org/10.1371/journal.pstr.0000225" target="_blank" rel="noopener noreferrer">https://doi.org/10.1371/journal.pstr.0000225</a>
+            </li>
+            <li id="ref-ward">
+              Ward, P. G., de Roo, G., &amp; O'Connor, K. E. (2005). Accumulation of polyhydroxyalkanoate from styrene and phenylacetic acid by <em>Pseudomonas putida</em> CA-3. <em>Applied and Environmental Microbiology, 71</em>(4), 2046–2052. <a href="https://doi.org/10.1128/AEM.71.4.2046-2052.2005" target="_blank" rel="noopener noreferrer">https://doi.org/10.1128/AEM.71.4.2046-2052.2005</a>
+            </li>
+          </ol>
+
+          <div class="working-link">
+            <h3>Project working link</h3>
+            <p><strong>Team design board (Canva):</strong> <a href="https://khsj.cn/mdfhxxp0tu3anwe" target="_blank" rel="noopener noreferrer">https://khsj.cn/mdfhxxp0tu3anwe</a></p>
+            <p class="small">This short link redirects to a Canva China editor page (<code>/edit</code>) and may require team sign-in, so it may not be viewable outside the team. It is a working document, not a peer-reviewed source. Replace it with a public view-only file or remove it before wiki freeze.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="footer__brand" href="#top">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 11a8 8 0 0 0-14.6-3.6"/>
+                <path d="M4 4v4.5h4.5"/>
+                <path d="M4 13a8 8 0 0 0 14.6 3.6"/>
+                <path d="M20 20v-4.5h-4.5"/>
+              </svg>
+            </span>
+            LabCycle
+          </a>
+          <p class="footer__text">A simple static wiki template for an iGEM project on laboratory plastic recycling.</p>
+        </div>
+        <div>
+          <h2 class="footer__title">On this page</h2>
+          <ul class="footer__links">
+            <li><a href="#project">Project</a></li>
+            <li><a href="#design">Design</a></li>
+            <li><a href="#ihp">Human Practices</a></li>
+            <li><a href="#revision">Revision</a></li>
+            <li><a href="#next-steps">Outlook</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#references">References</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Project notes</h2>
+          <p class="footer__text">Items marked “Planned” have not been experimentally verified. This is a student template and is not an official iGEM website.</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> LabCycle Team · Built as a static HTML, CSS and JavaScript template.</p>
+        <a class="footer__top" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
