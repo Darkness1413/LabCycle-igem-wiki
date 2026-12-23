@@ -168,16 +168,6 @@ code {
   color: #ffffff;
 }
 
-.placeholder {
-  padding: 0 0.22em;
-  border-bottom: 1px dashed #b7791f;
-  border-radius: 3px;
-  background: #fff7e6;
-  color: #7a4a08;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
 /* 4. Header and navigation ---------------------------------------------- */
 .site-header {
   position: sticky;
