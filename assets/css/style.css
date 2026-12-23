@@ -416,13 +416,13 @@ code {
 
 .hero__mascot {
   display: block;
-  height: 108px;
+  height: 72px;
   width: auto;
-  border-radius: 20px;
+  flex: 0 0 auto;
+  border-radius: 16px;
   background: #fff;
   border: 1px solid rgba(9, 48, 44, 0.12);
-  box-shadow: 0 8px 22px rgba(9, 48, 44, 0.10);
-  margin-bottom: 1.1rem;
+  box-shadow: 0 6px 16px rgba(9, 48, 44, 0.10);
 }
 
 .hero h1 {
@@ -502,13 +502,20 @@ code {
   color: var(--teal-950);
 }
 
+.hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  margin: 2.1rem 0 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 1.1rem 2.2rem;
-  margin: 2.1rem 0 0;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--line);
 }
 
 .hero__meta div {
@@ -1776,8 +1783,8 @@ code {
   }
 
   .hero__mascot {
-    height: 84px;
-    border-radius: 16px;
+    height: 60px;
+    border-radius: 14px;
   }
 
   .hero {
