@@ -416,7 +416,7 @@ code {
 
 .hero__mascot {
   display: block;
-  height: 120px;
+  height: 96px;
   width: auto;
   margin-bottom: 1rem;
 }
@@ -1772,7 +1772,7 @@ code {
   }
 
   .hero__mascot {
-    height: 90px;
+    height: 72px;
   }
 
   .hero {
