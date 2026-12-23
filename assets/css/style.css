@@ -249,13 +249,6 @@ code {
   text-transform: uppercase;
 }
 
-.brand__mascot {
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-
 .primary-nav__list {
   display: flex;
   align-items: center;
@@ -419,6 +412,13 @@ code {
   border-radius: 50%;
   background: var(--teal-500);
   box-shadow: 0 0 0 4px rgba(26, 168, 154, 0.15);
+}
+
+.hero__mascot {
+  display: block;
+  height: 120px;
+  width: auto;
+  margin-bottom: 1rem;
 }
 
 .hero h1 {
@@ -1771,9 +1771,8 @@ code {
     font-size: 16px;
   }
 
-  .brand__mascot {
-    width: 32px;
-    height: 32px;
+  .hero__mascot {
+    height: 90px;
   }
 
   .hero {
