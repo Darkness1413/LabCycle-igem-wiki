@@ -577,23 +577,6 @@
               </tbody>
             </table>
           </section>
-
-          <!-- 模板检查提示：正式提交前确认并删除 -->
-          <div class="callout callout--warn template-note" role="note">
-            <span class="callout__icon" aria-hidden="true">!</span>
-            <div>
-              <p class="callout__title">Template check — confirm before submission</p>
-              <ul>
-                <li><strong>Part link corrected:</strong> the brief listed <code>bba-k863006henry</code>, which did not resolve. The working Registry entry is <a href="https://registry.igem.org/parts/bba-k863006" target="_blank" rel="noopener noreferrer">BBa_K863006</a>.</li>
-                <li><strong>Laccase source differs:</strong> Figure 1 specifies a laccase from <em>T. versicolor</em>, while BBa_K863006 is annotated as an <em>E. coli</em> laccase ORF. Confirm the intended part or replace the sequence.</li>
-                <li><strong>Peroxidase source:</strong> Figure 1 and the table use peroxidase from <em>Azotobacter beijerinckii</em> (hydroquinone peroxidase; <a href="#ref-nakamiya">Nakamiya et al., 1997</a>). <a href="#ref-du">Du et al., 2022</a> studied different DyP peroxidases from <em>T. curvata</em> and <em>Nostocaceae</em> — confirm which enzyme and source you intend to use.</li>
-                <li><strong>Two separate lines:</strong> the styrene line (Figure 1, PS → styrene) and the benzoate line (Figures 2–3, starting at benzoate) are separate, parallel routes that treat PS-derived products — the styrene line releases styrene from polystyrene, and the benzoate line converts benzoate to PHA — not a single styrene → benzoate chain. The design does not use the phenylacetate route.</li>
-                <li><strong>Reaction conditions:</strong> reported PS oxidation depends on a laccase–mediator system (e.g., HBT; <a href="#ref-pujol">Pujol et al., 2025</a>) or pre-oxidation and H<sub>2</sub>O<sub>2</sub> (<a href="#ref-du">Du et al., 2022</a>). Confirm whether these conditions fit your chassis and module.</li>
-                <li><strong>Pathway genes and precursor supply:</strong> in the standard β-ketoadipate pathway, PcaD (enol-lactone hydrolase) acts together with CatA, CatB and CatC to form β-ketoadipate, and PcaI partners PcaJ in 3-oxoadipate CoA-transferase — Figure 2 currently groups PcaD with PcaJ and PcaF and omits PcaI. In Figure 3, the step from acetyl-CoA to 3-hydroxyacyl-CoA is simplified: short-chain PHA from acetyl-CoA typically uses PhaA and PhaB (<em>phaCAB</em>; <a href="#ref-manoli">Manoli et al., 2023</a>), and succinyl-CoA enters the TCA cycle rather than PHA precursors. Confirm the final gene set and revise the diagrams if needed.</li>
-                <li><strong>Part numbers:</strong> rrnB T1 matches Registry part <a href="https://registry.igem.org/parts/bba-b0010" target="_blank" rel="noopener noreferrer">BBa_B0010</a> (confirm); no Registry part for SynPro16 has been confirmed — provide an ID or sequence source. Confirm that <em>phaC</em> from BBa_K125503 is the sequence you plan to express in <em>P. putida</em>.</li>
-              </ul>
-            </div>
-          </div>
         </div>
       </div>
     </section>
